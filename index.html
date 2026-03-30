@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Könyv REST API kliens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style> 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica', sans-serif;
+    background: #eef1f5;
+    color: #333;
+}
+
+/* HEADER */
+.header {
+    background: #444;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+.header-logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* NAVBAR */
+#appSection {
+    display: flex;
+    background: #ddd;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+#appSection button {
+    margin: 0.3rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: #666;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#appSection button:hover {
+    background: #888;
+}
+
+/* CONTENT */
+#content {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* BUTTON */
+.btn-primary {
+    background: #444;
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+}
+
+.btn-primary:hover {
+    background: #666;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+/* MODAL */
+#modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#modal:not(.hidden) {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 300px;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: black;
+    color: white;
+    padding: 0.5rem 1rem;
+    display: none;
+}
+</style>
+
+
+        
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-logo">KönyvAPI</div>
+</div>
+
+    
+
+        <!-- SIDEBAR (visible after login) -->
+       <div id="appSection">
+    <button id="listAuthors">Szerzők</button>
+    <button id="listBooks">Könyvek</button>
+    <button id="listCategories">Kategóriák</button>
+    <button id="listPublishers">Kiadók</button>
+</div>
+
+        <!-- MAIN CONTENT -->
+        <div id="content">
+                <div class="card">
+                    <h2>Üdvözlünk a KönyvAPI kliensben!</h2>
+                    <p>Kattints a fenti gombokra a műveletekhez.</p>
+                </div>
+        </div>
+
+    
+
+    <!-- MODAL -->
+    <div id="modal" class="hidden"></div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
